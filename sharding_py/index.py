@@ -17,7 +17,7 @@ def get_url_id(url: str):
 async def read_shard():
 
     url_id = input("Enter URL ID")
-    
+
     target_server = hash_ring.get_node(url_id.encode("utf-8"))
 
     async with await psycopg.AsyncConnection.connect(
@@ -28,7 +28,7 @@ async def read_shard():
                 query = "SELECT * FROM url_table WHERE url_id=%s"
 
                 await cur.execute(query=query, params=(url_id,))
-                
+
                 url = await cur.fetchone()
 
                 results = {
@@ -94,4 +94,3 @@ if __name__ == "__main__":
             pass
     else:
         print("Failed operation. Aborting...")
-        
