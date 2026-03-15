@@ -27,9 +27,9 @@ async def read_shard():
             try:
                 query = "SELECT * FROM url_table WHERE url_id=%s"
 
-                data = await cur.execute(query=query, params=(url_id,))
+                await cur.execute(query=query, params=(url_id,))
                 
-                url = await data.fetchone()
+                url = await cur.fetchone()
 
                 results = {
                     "status": "success",
