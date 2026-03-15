@@ -1,0 +1,1 @@
+A Python implementation of URL sharding using consistent hashing and async PostgreSQL connections.
